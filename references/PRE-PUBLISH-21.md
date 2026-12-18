@@ -114,7 +114,7 @@ Executar pelo menos três personas:
 Para cada persona listar ações sensíveis tentadas e resultado observado.
 
 ## 21. Auditoria completa antes de publicar
-- executar Central de Segurança 4U em AUDIT_ONLY;
+- executar MaiSecurity em AUDIT_ONLY;
 - preencher matriz dos 8 ataques;
 - gerar relatório;
 - revisar manualmente;

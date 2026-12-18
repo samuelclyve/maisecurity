@@ -1,4 +1,4 @@
-# Template de relatório — Auditoria de Segurança 4U
+# Template de relatório — MaiSecurity
 
 ## Metadados
 - Projeto:

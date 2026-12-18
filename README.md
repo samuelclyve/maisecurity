@@ -1,5 +1,9 @@
 # MaiSecurity
 
+[![CI](https://github.com/samuelclyve/maisecurity/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelclyve/maisecurity/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Português (Brasil)](docs/README.pt-BR.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
 **Evidence-first security review methodology for applications, AI agents and Model Context Protocol (MCP) systems.**
 
 MaiSecurity is an open-source, modular **audit methodology and machine-readable control catalog**. It helps maintainers plan, document and evaluate security reviews without pretending that a static checklist proves a system is secure.

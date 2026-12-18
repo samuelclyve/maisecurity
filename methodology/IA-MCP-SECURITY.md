@@ -1,4 +1,4 @@
-# Segurança 4U — módulo AI_AGENT / MCP (projeto 2026)
+# MaiSecurity — módulo AI_AGENT / MCP (projeto 2026)
 
 ## Objetivo
 Cobrir ações mediadas por LLMs, agentes, RAG, memória, MCP, tools e plugins sem equiparar simples prompt injection a todos os riscos.

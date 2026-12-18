@@ -1,4 +1,4 @@
-# Matriz dos 8 ataques — Revisão de Segurança 4U
+# Matriz dos 8 ataques — MaiSecurity
 
 | ID | Vetor | Teste mínimo | Evidência esperada | Severidade típica |
 |---|---|---|---|---|
