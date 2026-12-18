@@ -16,7 +16,9 @@ MaiSecurity is an open-source, modular **audit methodology and machine-readable 
 - 18 context-sensitive modules for web, API, authentication, databases/RLS, supply chain, AI agents, MCP, and more.
 - Structured JSON Schema for evidence-oriented audit reports.
 - A **read-only by default** workflow (`AUDIT_ONLY`); intrusive testing and remediation require explicit authorization.
-- Local CLI utilities to list modules, plan a review and validate reports **without network access**.
+- Local CLI utilities to list modules, plan a review, create **unassessed audit report templates**, and validate basic report structure **without network access**.
+- A portable [Agent Skill](skills/maisecurity-review/SKILL.md) for evidence-first, human-supervised security reviews.
+- An interactive [static module planner](site/index.html) that runs locally in your browser without source uploads.
 - Example fictional audit report and automated consistency tests.
 
 ## Quick start
@@ -30,6 +32,7 @@ npm test
 node bin/maisecurity.mjs modules
 node bin/maisecurity.mjs plan --stack web,api,ai,mcp
 node bin/maisecurity.mjs validate examples/audit-example.json
+node bin/maisecurity.mjs init --project demo --stack web,api,ai,mcp --out reports/demo.json
 ```
 
 This repository is an independent community edition maintained by Clyve.
@@ -44,7 +47,7 @@ This repository is an independent community edition maintained by Clyve.
 6. Record findings with redacted evidence, severity, remediation proposal and reproducible verification.
 7. Separate the audit from remediation; reassess after changes and make a release decision based on known evidence and limitations.
 
-See [Methodology](docs/METHODOLOGY.md), [Control catalog](methodology/controls.json), [Threat map](methodology/attacks.json), [AI/MCP guidance](methodology/IA-MCP-SECURITY.md), [Security policy](SECURITY.md) and [Standards & attribution](docs/STANDARDS.md).
+See [Methodology](docs/METHODOLOGY.md), [Agent Skill instructions](docs/AGENT_SKILL.md), [Roadmap](docs/ROADMAP.md), [Control catalog](methodology/controls.json), [Threat map](methodology/attacks.json), [AI/MCP guidance](methodology/IA-MCP-SECURITY.md), [Security policy](SECURITY.md) and [Standards & attribution](docs/STANDARDS.md).
 
 ## Boundaries and safety
 

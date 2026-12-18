@@ -25,6 +25,8 @@ credentials.json
 service-account*.json
 secrets.*
 private/
+reports/
+.pages/
 internal/
 .local/
 .tmp/

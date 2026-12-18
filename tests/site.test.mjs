@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+const root=fileURLToPath(new URL("../",import.meta.url));
+test("static site builds with matching module data and no remote APIs",()=>{
+ execFileSync(process.execPath,["scripts/build-site.mjs"],{cwd:root});
+ const dist=path.join(root,".pages");
+ const modules=JSON.parse(fs.readFileSync(path.join(dist,"data/modules.json"),"utf8"));
+ assert.equal(modules.modules.length,18);
+ for(const name of ["index.html","style.css","app.js","favicon.svg",".nojekyll"])assert(fs.existsSync(path.join(dist,name)),name);
+ const html=fs.readFileSync(path.join(dist,"index.html"),"utf8");
+ assert(html.includes("MaiSecurity"));
+ assert(html.includes("not an autonomous scanner")||html.includes("not an autonomous vulnerability scanner"));
+ const script=fs.readFileSync(path.join(dist,"app.js"),"utf8");
+ assert(script.includes("data/modules.json"));
+ assert(!script.includes("localStorage"));
+ assert(!script.includes("XMLHttpRequest"));
+});

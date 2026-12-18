@@ -12,7 +12,7 @@ Use the CLI to generate a non-executing review plan:
 node bin/maisecurity.mjs plan --stack web,api,auth,ai,mcp
 ```
 
-The plan is **advisory**, not an automatic technology detector. `CORE` and `SUPPLY_CHAIN` establish default baseline; further modules must be justified by actual technology and risk. Dependencies are resolved without duplicate modules. `RED_TEAM` and `INCIDENT_RESPONSE` are never auto-selected; both require express authorization.
+The plan is **advisory**, not an automatic technology detector. Use `node bin/maisecurity.mjs init --project demo --stack web,api,ai,mcp --out reports/demo.json` to create an unassessed report template without overwriting an existing file. `CORE` and `SUPPLY_CHAIN` establish default baseline; further modules must be justified by actual technology and risk. Dependencies are resolved without duplicate modules. `RED_TEAM` and `INCIDENT_RESPONSE` are never auto-selected; both require express authorization.
 
 ## 3. Evidence and status
 
