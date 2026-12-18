@@ -1,0 +1,326 @@
+{
+    "schemaVersion":  "1.0.0",
+    "updated":  "2026-10-10",
+    "policy":  {
+                   "defaultMode":  "AUDIT_ONLY",
+                   "scanRequiresApproval":  "dynamic-test-with-side-effects-or-production",
+                   "execution":  "no tool is installed or run by selecting a module",
+                   "selection":  "stack/risk based with manual confirmation of uncertain signals",
+                   "trust":  "External tools are never auto-trusted, installed or executed. Verify license, provenance and permissions independently before any authorized use."
+               },
+    "modules":  [
+                    {
+                        "id":  "CORE",
+                        "name":  "Escopo, Git, confianÃ§a, evidÃªncias e gate",
+                        "triggers":  [
+                                         "always"
+                                     ],
+                        "dependsOn":  [
+
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "WEB",
+                        "name":  "Frontend, XSS, cabeÃ§alhos, cookies",
+                        "triggers":  [
+                                         "web",
+                                         "react",
+                                         "nextjs",
+                                         "vite",
+                                         "html"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "REACT_TYPESCRIPT",
+                        "name":  "React, Next.js e TypeScript: tipagem, componentes e padrÃµes preventivos",
+                        "triggers":  [
+                                         "react",
+                                         "nextjs",
+                                         "typescript"
+                                     ],
+                        "dependsOn":  [
+                                          "WEB"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "API",
+                        "name":  "Rotas, webhooks, input, consumo de recursos",
+                        "triggers":  [
+                                         "api",
+                                         "backend",
+                                         "nodejs",
+                                         "express",
+                                         "nextjs-api"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "AUTH_AUTHZ",
+                        "name":  "Auth, sessÃµes, BOLA, multi-tenant",
+                        "triggers":  [
+                                         "auth",
+                                         "api-auth",
+                                         "supabase-auth"
+                                     ],
+                        "dependsOn":  [
+                                          "API"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "DATA_RLS",
+                        "name":  "Banco, Supabase, Postgres, grants e policies",
+                        "triggers":  [
+                                         "supabase",
+                                         "postgres",
+                                         "firebase",
+                                         "database"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "FILES_STORAGE",
+                        "name":  "Uploads, downloads, buckets e ACL",
+                        "triggers":  [
+                                         "storage",
+                                         "upload",
+                                         "file-api"
+                                     ],
+                        "dependsOn":  [
+                                          "API"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "SUPPLY_CHAIN",
+                        "name":  "DependÃªncias, locks, secrets, SBOM e proveniÃªncia",
+                        "triggers":  [
+                                         "dependencies",
+                                         "package-lock",
+                                         "pnpm-lock",
+                                         "bun-lock",
+                                         "requirements",
+                                         "poetry",
+                                         "cargo",
+                                         "go-mod",
+                                         "always"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "INFRA",
+                        "name":  "Servidores, portas, backups, hardening",
+                        "triggers":  [
+                                         "vps",
+                                         "server",
+                                         "nginx",
+                                         "caddy"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "CONTAINER",
+                        "name":  "Docker/Compose, imagens e configuraÃ§Ã£o",
+                        "triggers":  [
+                                         "docker",
+                                         "container"
+                                     ],
+                        "dependsOn":  [
+                                          "INFRA"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "CLOUD",
+                        "name":  "Cloudflare, cloud e identidade de recursos",
+                        "triggers":  [
+                                         "cloudflare",
+                                         "aws",
+                                         "azure",
+                                         "gcp"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "CI_CD",
+                        "name":  "Pipeline, tokens, actions, promoÃ§Ã£o e rollback",
+                        "triggers":  [
+                                         "ci",
+                                         "github-actions",
+                                         "gitlab-ci"
+                                     ],
+                        "dependsOn":  [
+                                          "SUPPLY_CHAIN"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "AI_AGENT",
+                        "name":  "RAG, prompt injection, tools e agÃªncia",
+                        "triggers":  [
+                                         "ai",
+                                         "agent",
+                                         "rag",
+                                         "llm"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "MCP",
+                        "name":  "MCP, OAuth, connector/tool trust e identidade",
+                        "triggers":  [
+                                         "mcp"
+                                     ],
+                        "dependsOn":  [
+                                          "AI_AGENT"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "PRIVACY",
+                        "name":  "Cookies, consentimento, dados pessoais, retenÃ§Ã£o",
+                        "triggers":  [
+                                         "personal-data",
+                                         "analytics",
+                                         "cookies"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "RED_TEAM",
+                        "name":  "Testes dinÃ¢micos escopados com staging",
+                        "triggers":  [
+                                         "explicit-approval-and-safe-staging"
+                                     ],
+                        "dependsOn":  [
+                                          "WEB",
+                                          "API"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "EXPLICIT_AUTHORIZATION",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "INCIDENT_RESPONSE",
+                        "name":  "PreservaÃ§Ã£o de evidÃªncia, contenÃ§Ã£o e recuperaÃ§Ã£o",
+                        "triggers":  [
+                                         "incident-mode"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "EXPLICIT_AUTHORIZATION",
+                        "defaultStatus":  "NOT_RUN"
+                    },
+                    {
+                        "id":  "MOBILE",
+                        "name":  "Mobile, storage cliente e transporte",
+                        "triggers":  [
+                                         "android",
+                                         "ios",
+                                         "react-native",
+                                         "flutter"
+                                     ],
+                        "dependsOn":  [
+                                          "CORE"
+                                      ],
+                        "skills":  [
+
+                                   ],
+                        "execution":  "AUDIT_ONLY",
+                        "defaultStatus":  "NOT_RUN"
+                    }
+                ]
+}

@@ -1,0 +1,408 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "MaiSecurity Audit Result v1",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "schemaVersion",
+                     "project",
+                     "mode",
+                     "startedAt",
+                     "scope",
+                     "modules",
+                     "attacks",
+                     "controls",
+                     "findings",
+                     "releaseGate",
+                     "limitations"
+                 ],
+    "properties":  {
+                       "schemaVersion":  {
+                                             "const":  "1.0.0"
+                                         },
+                       "project":  {
+                                       "type":  "string",
+                                       "minLength":  1
+                                   },
+                       "mode":  {
+                                    "enum":  [
+                                                 "AUDIT_ONLY",
+                                                 "REMEDIATION",
+                                                 "PRE_RELEASE",
+                                                 "POST_DEPLOY",
+                                                 "PERIODIC_AUDIT",
+                                                 "INCIDENT_REVIEW"
+                                             ]
+                                },
+                       "startedAt":  {
+                                         "type":  "string",
+                                         "format":  "date-time"
+                                     },
+                       "completedAt":  {
+                                           "type":  [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                           "format":  "date-time"
+                                       },
+                       "scope":  {
+                                     "type":  "object",
+                                     "required":  [
+                                                      "environment",
+                                                      "gitCommit",
+                                                      "filesConsidered"
+                                                  ],
+                                     "properties":  {
+                                                        "environment":  {
+                                                                            "type":  "string"
+                                                                        },
+                                                        "gitCommit":  {
+                                                                          "type":  [
+                                                                                       "string",
+                                                                                       "null"
+                                                                                   ]
+                                                                      },
+                                                        "filesConsidered":  {
+                                                                                "type":  "integer",
+                                                                                "minimum":  0
+                                                                            }
+                                                    },
+                                     "additionalProperties":  true
+                                 },
+                       "modules":  {
+                                       "type":  "array",
+                                       "items":  {
+                                                     "type":  "object",
+                                                     "required":  [
+                                                                      "id",
+                                                                      "status",
+                                                                      "reason"
+                                                                  ],
+                                                     "properties":  {
+                                                                        "id":  {
+                                                                                   "type":  "string"
+                                                                               },
+                                                                        "status":  {
+                                                                                       "enum":  [
+                                                                                                    "RUN",
+                                                                                                    "SKIPPED",
+                                                                                                    "RUNTIME_REQUIRED",
+                                                                                                    "MANUAL_REVIEW"
+                                                                                                ]
+                                                                                   },
+                                                                        "reason":  {
+                                                                                       "type":  "string"
+                                                                                   }
+                                                                    },
+                                                     "additionalProperties":  true
+                                                 }
+                                   },
+                       "attacks":  {
+                                       "type":  "array",
+                                       "minItems":  8,
+                                       "maxItems":  8,
+                                       "items":  {
+                                                     "$ref":  "#/$defs/check"
+                                                 }
+                                   },
+                       "controls":  {
+                                        "type":  "array",
+                                        "items":  {
+                                                      "$ref":  "#/$defs/check"
+                                                  }
+                                    },
+                       "findings":  {
+                                        "type":  "array",
+                                        "items":  {
+                                                      "$ref":  "#/$defs/finding"
+                                                  }
+                                    },
+                       "releaseGate":  {
+                                           "type":  "object",
+                                           "required":  [
+                                                            "status",
+                                                            "reason",
+                                                            "unresolvedCritical"
+                                                        ],
+                                           "properties":  {
+                                                              "status":  {
+                                                                             "enum":  [
+                                                                                          "PASS",
+                                                                                          "BLOCKED",
+                                                                                          "CONDITIONAL",
+                                                                                          "NOT_EVALUATED"
+                                                                                      ]
+                                                                         },
+                                                              "reason":  {
+                                                                             "type":  "string"
+                                                                         },
+                                                              "unresolvedCritical":  {
+                                                                                         "type":  "integer",
+                                                                                         "minimum":  0
+                                                                                     }
+                                                          },
+                                           "additionalProperties":  true
+                                       },
+                       "limitations":  {
+                                           "type":  "array",
+                                           "items":  {
+                                                         "type":  "string"
+                                                     }
+                                       },
+                       "versions":  {
+                                        "type":  "object",
+                                        "properties":  {
+                                                           "standards":  {
+                                                                             "type":  "object",
+                                                                             "additionalProperties":  {
+                                                                                                          "type":  "string"
+                                                                                                      }
+                                                                         },
+                                                           "skills":  {
+                                                                          "type":  "object",
+                                                                          "additionalProperties":  {
+                                                                                                       "type":  "string"
+                                                                                                   }
+                                                                      },
+                                                           "tools":  {
+                                                                         "type":  "object",
+                                                                         "additionalProperties":  {
+                                                                                                      "type":  "string"
+                                                                                                  }
+                                                                     }
+                                                       },
+                                        "additionalProperties":  false
+                                    }
+                   },
+    "$defs":  {
+                  "evidence":  {
+                                   "type":  "object",
+                                   "required":  [
+                                                    "type",
+                                                    "reference",
+                                                    "observation",
+                                                    "sensitiveDataRedacted"
+                                                ],
+                                   "properties":  {
+                                                      "type":  {
+                                                                   "enum":  [
+                                                                                "CONFIRMED_BY_CODE",
+                                                                                "CONFIRMED_BY_RUNTIME",
+                                                                                "INFERRED",
+                                                                                "RUNTIME_REQUIRED",
+                                                                                "MANUAL_REVIEW"
+                                                                            ]
+                                                               },
+                                                      "reference":  {
+                                                                        "type":  "string"
+                                                                    },
+                                                      "observation":  {
+                                                                          "type":  "string"
+                                                                      },
+                                                      "sensitiveDataRedacted":  {
+                                                                                    "const":  true
+                                                                                },
+                                                      "reproduced":  {
+                                                                         "type":  "boolean"
+                                                                     }
+                                                  },
+                                   "additionalProperties":  true
+                               },
+                  "check":  {
+                                "type":  "object",
+                                "required":  [
+                                                 "id",
+                                                 "status",
+                                                 "reason",
+                                                 "evidenceIds"
+                                             ],
+                                "properties":  {
+                                                   "id":  {
+                                                              "type":  "string"
+                                                          },
+                                                   "status":  {
+                                                                  "enum":  [
+                                                                               "PASS",
+                                                                               "FAIL",
+                                                                               "RUNTIME_REQUIRED",
+                                                                               "MANUAL_REVIEW",
+                                                                               "NOT_APPLICABLE"
+                                                                           ]
+                                                              },
+                                                   "reason":  {
+                                                                  "type":  "string"
+                                                              },
+                                                   "evidenceIds":  {
+                                                                       "type":  "array",
+                                                                       "uniqueItems":  true,
+                                                                       "items":  {
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                   }
+                                               },
+                                "allOf":  [
+                                              {
+                                                  "if":  {
+                                                             "properties":  {
+                                                                                "status":  {
+                                                                                               "const":  "NOT_APPLICABLE"
+                                                                                           }
+                                                                            }
+                                                         },
+                                                  "then":  {
+                                                               "properties":  {
+                                                                                  "reason":  {
+                                                                                                 "minLength":  10
+                                                                                             }
+                                                                              }
+                                                           }
+                                              },
+                                              {
+                                                  "if":  {
+                                                             "properties":  {
+                                                                                "status":  {
+                                                                                               "enum":  [
+                                                                                                            "PASS",
+                                                                                                            "FAIL"
+                                                                                                        ]
+                                                                                           }
+                                                                            }
+                                                         },
+                                                  "then":  {
+                                                               "properties":  {
+                                                                                  "evidenceIds":  {
+                                                                                                      "minItems":  1
+                                                                                                  }
+                                                                              }
+                                                           }
+                                              }
+                                          ],
+                                "additionalProperties":  true
+                            },
+                  "finding":  {
+                                  "type":  "object",
+                                  "required":  [
+                                                   "id",
+                                                   "title",
+                                                   "severity",
+                                                   "classification",
+                                                   "evidence",
+                                                   "component",
+                                                   "risk",
+                                                   "recommendedFix",
+                                                   "verification",
+                                                   "status",
+                                                   "controlIds",
+                                                   "attackIds"
+                                               ],
+                                  "properties":  {
+                                                     "id":  {
+                                                                "type":  "string",
+                                                                "pattern":  "^SEC-[0-9]{3,6}$"
+                                                            },
+                                                     "title":  {
+                                                                   "type":  "string",
+                                                                   "minLength":  5
+                                                               },
+                                                     "severity":  {
+                                                                      "enum":  [
+                                                                                   "P0_BLOCKER",
+                                                                                   "P1_HIGH",
+                                                                                   "P2_MEDIUM",
+                                                                                   "P3_LOW",
+                                                                                   "P4_INFO"
+                                                                               ]
+                                                                  },
+                                                     "classification":  {
+                                                                            "enum":  [
+                                                                                         "CONFIRMED",
+                                                                                         "SUSPECTED",
+                                                                                         "NEEDS_RUNTIME",
+                                                                                         "FALSE_POSITIVE"
+                                                                                     ]
+                                                                        },
+                                                     "evidence":  {
+                                                                      "$ref":  "#/$defs/evidence"
+                                                                  },
+                                                     "component":  {
+                                                                       "type":  "string"
+                                                                   },
+                                                     "location":  {
+                                                                      "type":  "string"
+                                                                  },
+                                                     "risk":  {
+                                                                  "type":  "string"
+                                                              },
+                                                     "exploitScenario":  {
+                                                                             "type":  "string"
+                                                                         },
+                                                     "recommendedFix":  {
+                                                                            "type":  "string"
+                                                                        },
+                                                     "verification":  {
+                                                                          "type":  "string"
+                                                                      },
+                                                     "status":  {
+                                                                    "enum":  [
+                                                                                 "OPEN",
+                                                                                 "MITIGATED",
+                                                                                 "FIXED",
+                                                                                 "ACCEPTED_RISK",
+                                                                                 "FALSE_POSITIVE",
+                                                                                 "RUNTIME_REQUIRED"
+                                                                             ]
+                                                                },
+                                                     "cwe":  {
+                                                                 "type":  "array",
+                                                                 "items":  {
+                                                                               "type":  "string"
+                                                                           }
+                                                             },
+                                                     "controlIds":  {
+                                                                        "type":  "array",
+                                                                        "items":  {
+                                                                                      "type":  "string"
+                                                                                  }
+                                                                    },
+                                                     "attackIds":  {
+                                                                       "type":  "array",
+                                                                       "items":  {
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                   },
+                                                     "reviewedBy":  {
+                                                                        "type":  [
+                                                                                     "string",
+                                                                                     "null"
+                                                                                 ]
+                                                                    }
+                                                 },
+                                  "allOf":  [
+                                                {
+                                                    "if":  {
+                                                               "properties":  {
+                                                                                  "classification":  {
+                                                                                                         "const":  "CONFIRMED"
+                                                                                                     }
+                                                                              }
+                                                           },
+                                                    "then":  {
+                                                                 "properties":  {
+                                                                                    "evidence":  {
+                                                                                                     "properties":  {
+                                                                                                                        "type":  {
+                                                                                                                                     "enum":  [
+                                                                                                                                                  "CONFIRMED_BY_CODE",
+                                                                                                                                                  "CONFIRMED_BY_RUNTIME"
+                                                                                                                                              ]
+                                                                                                                                 }
+                                                                                                                    }
+                                                                                                 }
+                                                                                }
+                                                             }
+                                                }
+                                            ],
+                                  "additionalProperties":  true
+                              }
+              }
+}

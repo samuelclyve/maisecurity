@@ -1,0 +1,239 @@
+{
+    "schemaVersion":  "1.0.0",
+    "updated":  "2026-10-10",
+    "source":  "references/PRE-PUBLISH-21.md",
+    "intent":  "Single registry; attack mapping is a crosswalk, not a new checklist.",
+    "statuses":  [
+                     "PASS",
+                     "FAIL",
+                     "RUNTIME_REQUIRED",
+                     "MANUAL_REVIEW",
+                     "NOT_APPLICABLE"
+                 ],
+    "rules":  {
+                  "notApplicableRequiresReason":  true,
+                  "passRequiresEvidence":  true,
+                  "failIsNotAutomaticallyConfirmedVulnerability":  true,
+                  "onlyTrustedExecutableSkillsInProduction":  true
+              },
+    "controls":  [
+                     {
+                         "id":  "C01",
+                         "name":  "Segredos em backend",
+                         "module":  "CORE",
+                         "attacks":  [
+                                         "A3"
+                                     ],
+                         "verification":  "Localizar privilÃ©gios no backend, distinguir chave pÃºblica e privada.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C02",
+                         "name":  "Ambiente e arquivos privados",
+                         "module":  "CORE",
+                         "attacks":  [
+                                         "A3"
+                                     ],
+                         "verification":  "Conferir Git, deploy, server access e permissÃµes de .env; nunca ler valores reais no relatÃ³rio.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C03",
+                         "name":  "Segredo hardcoded/histÃ³rico",
+                         "module":  "CORE",
+                         "attacks":  [
+                                         "A3"
+                                     ],
+                         "verification":  "Revisar arquivos rastreados e histÃ³rico Git; classificar alerta de scanner antes de finding.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C04",
+                         "name":  "AutenticaÃ§Ã£o e sessÃµes",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A6"
+                                     ],
+                         "verification":  "Testar autenticaÃ§Ã£o, expiraÃ§Ã£o, logout, reset e enumeraÃ§Ã£o com contas de QA.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C05",
+                         "name":  "AutorizaÃ§Ã£o server-side",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Revisar checks por endpoint, action e RPC; demonstrar controle no backend.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C06",
+                         "name":  "Identidade do tenant confiÃ¡vel",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Verificar que sujeito e tenant derivam de identidade autenticada confiÃ¡vel.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C07",
+                         "name":  "Isolamento por objeto/tenant",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Usar duas identidades de QA e provar restriÃ§Ãµes cross-user/cross-tenant.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C08",
+                         "name":  "PermissÃµes e grants do banco",
+                         "module":  "DATA_RLS",
+                         "attacks":  [
+                                         "A4"
+                                     ],
+                         "verification":  "Inspecionar grants, views, functions, RPC e dados de acesso anon/service.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C09",
+                         "name":  "RLS e storage",
+                         "module":  "DATA_RLS",
+                         "attacks":  [
+                                         "A4"
+                                     ],
+                         "verification":  "Conferir polÃ­ticas e testar matriz de leitura/escrita em banco e storage.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C10",
+                         "name":  "Painel e funÃ§Ãµes administrativas",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Inventariar rotas, mÃ©todos e aÃ§Ãµes admin, testar negaÃ§Ã£o como usuÃ¡rio comum.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C11",
+                         "name":  "Debug e endpoints internos",
+                         "module":  "WEB",
+                         "attacks":  [
+
+                                     ],
+                         "verification":  "Inspecionar flags, playground, inspector, source maps e endpoints acessÃ­veis.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C12",
+                         "name":  "Erros e dados sensÃ­veis",
+                         "module":  "API",
+                         "attacks":  [
+                                         "A3"
+                                     ],
+                         "verification":  "Verificar que respostas e logs nÃ£o revelam SQL, trace, path ou token.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C13",
+                         "name":  "ValidaÃ§Ã£o de entradas",
+                         "module":  "API",
+                         "attacks":  [
+                                         "A1",
+                                         "A5"
+                                     ],
+                         "verification":  "Conferir validaÃ§Ã£o no servidor de body, path, query, headers, tipos e limites.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C14",
+                         "name":  "Encoding de saÃ­da e HTML",
+                         "module":  "WEB",
+                         "attacks":  [
+                                         "A1"
+                                     ],
+                         "verification":  "Distinguir escape contextual, sanitizaÃ§Ã£o e conteÃºdo rico nÃ£o confiÃ¡vel.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C15",
+                         "name":  "Uploads e downloads",
+                         "module":  "FILES_STORAGE",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Conferir MIME real, tamanho, paths, autorizaÃ§Ã£o, URLs temporÃ¡rias e isolamento.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C16",
+                         "name":  "Injection e execuÃ§Ã£o",
+                         "module":  "API",
+                         "attacks":  [
+                                         "A5"
+                                     ],
+                         "verification":  "Auditar SQL parametrizado, allowlists, comandos, templates, SSRF e path traversal.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C17",
+                         "name":  "Rate limit e abuso",
+                         "module":  "API",
+                         "attacks":  [
+                                         "A6"
+                                     ],
+                         "verification":  "Testar limites com baixa carga autorizada por conta, IP e fluxo sensÃ­vel.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C18",
+                         "name":  "HistÃ³rico Git e rotaÃ§Ã£o",
+                         "module":  "SUPPLY_CHAIN",
+                         "attacks":  [
+                                         "A3",
+                                         "A8"
+                                     ],
+                         "verification":  "Verificar segredos versionados, proveniÃªncia e dependÃªncias suspeitas.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C19",
+                         "name":  "HTTPS, cookies e headers",
+                         "module":  "WEB",
+                         "attacks":  [
+                                         "A1"
+                                     ],
+                         "verification":  "Validar TLS, CSP, HSTS apropriado, CORS, CSRF, flags de cookie e frames.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C20",
+                         "name":  "Personas externas",
+                         "module":  "AUTH_AUTHZ",
+                         "attacks":  [
+                                         "A2",
+                                         "A4"
+                                     ],
+                         "verification":  "Documentar QA anÃ´nimo, usuÃ¡rio A, usuÃ¡rio B e autorizaÃ§Ã£o por propriedade.",
+                         "evidenceRequired":  true
+                     },
+                     {
+                         "id":  "C21",
+                         "name":  "Gate prÃ©-publicaÃ§Ã£o",
+                         "module":  "CORE",
+                         "attacks":  [
+
+                                     ],
+                         "verification":  "Validar evidÃªncias, pendÃªncias runtime, remediaÃ§Ãµes, reauditoria e decisÃ£o de release.",
+                         "evidenceRequired":  true
+                     }
+                 ]
+}

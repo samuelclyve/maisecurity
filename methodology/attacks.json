@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "references/ATTACK-MATRIX.md",
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "Cross-site scripting",
+      "module": "WEB",
+      "controls": [
+        "C13",
+        "C14",
+        "C19"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "BOLA / IDOR",
+      "module": "AUTH_AUTHZ",
+      "controls": [
+        "C05",
+        "C06",
+        "C07",
+        "C10",
+        "C15",
+        "C20"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Exposição de segredos",
+      "module": "CORE",
+      "controls": [
+        "C01",
+        "C02",
+        "C03",
+        "C12",
+        "C18"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Banco exposto / RLS / controle de acesso",
+      "module": "DATA_RLS",
+      "controls": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C15",
+        "C20"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "SQL e outras injeções",
+      "module": "API",
+      "controls": [
+        "C13",
+        "C16"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Brute force e rate limit",
+      "module": "API",
+      "controls": [
+        "C04",
+        "C17"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Prompt injection / agência excessiva",
+      "module": "AI_AGENT",
+      "controls": [],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "Supply-chain / slopsquatting / typosquatting",
+      "module": "SUPPLY_CHAIN",
+      "controls": [
+        "C18"
+      ],
+      "applicability": "CHECK_STACK_AND_RISK",
+      "proof": "PASS requires verified defense; FAIL requires reproducible observation; code suspicion is not confirmed exploit.",
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "RUNTIME_REQUIRED",
+        "MANUAL_REVIEW",
+        "NOT_APPLICABLE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+    "project":  "fictional-demo",
+    "mode":  "AUDIT_ONLY",
+    "scope":  {
+                  "target":  "fictional-demo",
+                  "environment":  "local",
+                  "authorized":  true,
+                  "notes":  "Synthetic example only; no live system was tested.",
+                  "gitCommit":  null,
+                  "filesConsidered":  0
+              },
+    "attacks":  [
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A1",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A2",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A3",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A4",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A5",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A6",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A7",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    },
+                    {
+                        "status":  "MANUAL_REVIEW",
+                        "id":  "A8",
+                        "reason":  "Fictional example; evidence not collected",
+                        "evidenceIds":  [
+
+                                        ]
+                    }
+                ],
+    "controls":  [
+
+                 ],
+    "findings":  [
+
+                 ],
+    "releaseGate":  {
+                        "status":  "NOT_EVALUATED",
+                        "reasons":  [
+                                        "No real application assessed"
+                                    ],
+                        "reason":  "No real security assessment was conducted",
+                        "unresolvedCritical":  0
+                    },
+    "limitations":  [
+                        "Example only",
+                        "No scans or runtime tests performed"
+                    ],
+    "schemaVersion":  "1.0.0",
+    "startedAt":  "2026-12-18T12:00:00Z",
+    "modules":  [
+                    {
+                        "status":  "SKIPPED",
+                        "id":  "CORE",
+                        "reason":  "Fictional example; no audit conducted"
+                    }
+                ]
+}

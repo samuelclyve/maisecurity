@@ -1,0 +1,7 @@
+# MaiSecurity — provenance and third-party references
+
+This repository is a standalone community adaptation of an internal security-review methodology developed by Clyve. The released selection includes control catalogs, threat mappings, modular planning guidance, and a JSON schema; internal operational registries, credentials, paths and private integration details are excluded.
+
+OWASP, NIST, MITRE CWE, CISA, FIRST, OpenSSF and the Model Context Protocol are referenced as third-party standards or ecosystems. Their names and trademarks belong to their respective owners. MaiSecurity is **not affiliated with or endorsed by** any of these organizations. Consult their official publications and licenses before reusing their material. This project does not bundle their standard text.
+
+No third-party scanning engine is embedded, installed or executed by the project. The community edition's own documentation, scripts, and structured data are offered under the repository's MIT License, subject to verification of authorship/rights before a public release.
