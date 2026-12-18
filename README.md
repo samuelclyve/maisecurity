@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/samuelclyve/maisecurity/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelclyve/maisecurity/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Português (Brasil)](docs/README.pt-BR.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Live module planner](https://samuelclyve.github.io/maisecurity/) · [Portable Agent Skill](skills/maisecurity-review/SKILL.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 **Evidence-first security review methodology for applications, AI agents and Model Context Protocol (MCP) systems.**
 
